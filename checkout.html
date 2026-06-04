@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review your Fram basket and checkout." />
+    <title>Fram – checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Frank+Ruhl+Libre:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="Fram home">Fram</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="products.html">Products</a>
+          <a href="chat.html">Chat</a>
+          <a href="checkout.html" aria-current="page">checkout</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav
+      class="mobile-nav"
+      id="mobile-nav"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <div class="mobile-nav-header">
+        <span class="logo">Fram</span>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-close"
+          aria-label="Close menu"
+        >
+          <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12l-4.89 4.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"
+            />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="checkout.html">checkout</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="checkout-page container">
+      <h1>checkout</h1>
+      <div id="checkout-content"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-logo">Fram</p>
+        <h2 class="footer-heading">Stay updated</h2>
+        <p class="footer-text">
+          Sign up for our newsletter to be the first to know about new produce or
+          other exciting news!
+        </p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <div class="form-field">
+            <label for="first-name">First name</label>
+            <input
+              type="text"
+              id="first-name"
+              name="firstName"
+              autocomplete="given-name"
+              required
+            />
+            <span class="form-error" id="first-name-error" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="email">E-mail adress</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+            <span class="form-error" id="email-error" role="alert"></span>
+          </div>
+          <button type="submit" class="btn">Send</button>
+          <p class="form-success" id="newsletter-success" role="status" hidden></p>
+        </form>
+      </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/forms.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof renderCheckout === "function") {
+          renderCheckout();
+        }
+      });
+    </script>
+  </body>
+</html>

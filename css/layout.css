@@ -1,0 +1,268 @@
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-primary-bg);
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-primary-bg);
+  border-bottom: 1px solid rgba(11, 10, 8, 0.08);
+}
+
+.site-header--home {
+  border-bottom: 1px solid var(--color-text);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--header-height);
+  padding-block: var(--space-sm);
+}
+
+.site-header--home .header-inner {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+}
+
+.site-header--home .menu-toggle {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.site-header--home .logo {
+  grid-column: 2;
+  justify-self: center;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}
+
+.site-header--home .main-nav {
+  display: none;
+}
+
+.site-header--home .cart-link {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.main-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.main-nav a {
+  font-size: 1rem;
+  text-transform: capitalize;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.main-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+}
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  font-weight: 700;
+}
+
+.cart-link--pill {
+  background-color: var(--color-green);
+  color: var(--color-text);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition: opacity 0.2s;
+}
+
+.cart-link--pill:hover,
+.cart-link--pill:focus-visible {
+  opacity: 0.85;
+}
+
+.cart-link--pill .cart-count {
+  min-width: auto;
+  height: auto;
+  padding: 0;
+  font-weight: 700;
+}
+
+.cart-link__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: opacity 0.2s;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  opacity: 0.4;
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-primary-bg);
+  padding: var(--space-md);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  visibility: hidden;
+}
+
+.mobile-nav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  font-size: 1.25rem;
+}
+
+.mobile-nav-list a:hover,
+.mobile-nav-list a:focus-visible {
+  text-decoration: underline;
+}
+
+main {
+  padding-bottom: var(--space-2xl);
+}
+
+.site-footer {
+  background-color: var(--color-white);
+  padding-block: var(--space-xl);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.footer-heading {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-text {
+  margin-bottom: var(--space-md);
+  max-width: 28rem;
+}
+
+@media (min-width: 768px) {
+  .logo {
+    font-size: 3.5rem;
+  }
+
+  .site-header--home .header-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .site-header--home .logo {
+    font-size: 2.5rem;
+    justify-self: auto;
+  }
+
+  .site-header--home .main-nav {
+    display: flex;
+  }
+
+  .site-header--home .cart-link {
+    grid-column: auto;
+    justify-self: auto;
+  }
+
+  .main-nav {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-header--home .menu-toggle {
+    display: none;
+  }
+
+  .footer-logo {
+    font-size: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo {
+    font-size: 5rem;
+  }
+
+  .footer-logo {
+    font-size: 6rem;
+  }
+}

@@ -1,0 +1,229 @@
+/* products page */
+.page-intro {
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.page-intro h1 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.page-intro p {
+  font-size: 1rem;
+  max-width: 40rem;
+  line-height: 1.6;
+}
+
+.farm-section {
+  padding-block: var(--space-xl);
+  background-color: var(--color-light-blue);
+  margin-top: var(--space-xl);
+}
+
+.farm-section .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.farm-section h2 {
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.farm-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.farm-card address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* chat page */
+.chat-page {
+  min-height: calc(100vh - var(--header-height) - 8rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding-block: var(--space-lg);
+}
+
+.chat-header h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-md);
+}
+
+.chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  min-height: 12rem;
+}
+
+.chat-message {
+  max-width: 90%;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+}
+
+.chat-message--user {
+  align-self: flex-end;
+  background-color: var(--color-light-blue);
+}
+
+.chat-message--assistant {
+  align-self: flex-start;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-message--error {
+  align-self: stretch;
+  background-color: var(--color-white);
+  color: var(--color-red);
+  border: 1px solid var(--color-red);
+}
+
+.chat-loading {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  padding: var(--space-md);
+}
+
+.chat-input-area {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--color-primary-bg);
+  padding-block: var(--space-md);
+  border-top: 1px solid rgba(11, 10, 8, 0.1);
+}
+
+.chat-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: flex-end;
+}
+
+.chat-hint {
+  flex: 1 1 100%;
+  font-size: 0.75rem;
+  color: rgba(11, 10, 8, 0.6);
+  margin: 0;
+}
+
+.chat-form textarea {
+  flex: 1;
+  min-height: 3.5rem;
+  max-height: 8rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  background-color: var(--color-white);
+}
+
+.chat-form textarea:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* checkout page */
+.checkout-page {
+  padding-block: var(--space-xl);
+}
+
+.checkout-page h1 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+}
+
+.checkout-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.checkout-item__info h2 {
+  font-size: 1.125rem;
+}
+
+.checkout-item__info p {
+  font-size: 0.875rem;
+  color: rgba(11, 10, 8, 0.7);
+}
+
+.checkout-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+}
+
+.checkout-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.remove-item {
+  font-size: 0.875rem;
+  color: var(--color-red);
+  text-decoration: underline;
+}
+
+.remove-item:hover,
+.remove-item:focus-visible {
+  color: var(--color-red-hover);
+}
+
+@media (min-width: 768px) {
+  .page-intro h1 {
+    font-size: 1.25rem;
+  }
+
+  .farm-section .container {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .chat-header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .chat-header h1 {
+    font-size: 2.5rem;
+  }
+}

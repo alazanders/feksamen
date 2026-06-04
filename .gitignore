@@ -1,0 +1,4 @@
+# never commit real API keys
+js/config.js
+.env
+.DS_Store
